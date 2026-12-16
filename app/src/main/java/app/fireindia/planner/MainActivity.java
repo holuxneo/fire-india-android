@@ -40,12 +40,23 @@ public class MainActivity extends Activity {
         s.setDomStorageEnabled(true);   // keeps the saved plan between launches
         s.setAllowFileAccess(false);
         s.setAllowContentAccess(false);
+        s.setAllowFileAccessFromFileURLs(false);
+        s.setAllowUniversalAccessFromFileURLs(false);
+        s.setBlockNetworkLoads(true);
+        s.setJavaScriptCanOpenWindowsAutomatically(false);
+        s.setSupportMultipleWindows(false);
+        s.setGeolocationEnabled(false);
+        s.setSaveFormData(false);
+        s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
+        s.setSafeBrowsingEnabled(true);
 
         web.setWebViewClient(new WebViewClient() {
             @Override
             public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest req) {
                 Uri u = req.getUrl();
-                if (!HOST.equals(u.getHost())) return null;
+                if (!"https".equalsIgnoreCase(u.getScheme()) || !HOST.equals(u.getHost())) {
+                    return blocked();
+                }
                 String path = u.getPath();
                 if (path == null || path.equals("/")) path = "/index.html";
                 if (path.contains("..")) return notFound();
@@ -60,15 +71,24 @@ public class MainActivity extends Activity {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest req) {
                 Uri u = req.getUrl();
-                if (HOST.equals(u.getHost())) return false;
-                try {
-                    startActivity(new Intent(Intent.ACTION_VIEW, u));
-                } catch (Exception ignored) { }
+                if ("https".equalsIgnoreCase(u.getScheme()) && HOST.equals(u.getHost())) {
+                    return false;
+                }
+                if ("https".equalsIgnoreCase(u.getScheme()) || "http".equalsIgnoreCase(u.getScheme())) {
+                    try {
+                        startActivity(new Intent(Intent.ACTION_VIEW, u));
+                    } catch (Exception ignored) { }
+                }
                 return true;
             }
         });
 
         web.loadUrl("https://" + HOST + "/index.html");
+    }
+
+    private static WebResourceResponse blocked() {
+        return new WebResourceResponse("text/plain", "UTF-8", 403, "Blocked",
+                new HashMap<String, String>(), new ByteArrayInputStream(new byte[0]));
     }
 
     private static WebResourceResponse notFound() {

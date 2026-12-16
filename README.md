@@ -15,3 +15,10 @@ and raise targetSdk to the level Play currently requires.
 
 ## Update the app
 Replace `app/src/main/assets/www/index.html` with a newer version and rebuild.
+
+
+## Phase 4 release checks
+
+The GitHub Actions build runs node scripts/validate-web.js before Gradle. This dependency-free check validates the mobile HTML shell, core UI mounts, inline JavaScript syntax, required local assets, and absence of app-owned network request APIs. The Android WebView blocks network loads and only opens explicit HTTP(S) links in the external browser.
+
+The app stores planning data in WebView local storage on the device. This is not encrypted financial storage: protect the device with its screen lock, and avoid shared or compromised devices for sensitive plans.
