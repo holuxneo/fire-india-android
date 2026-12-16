@@ -13,7 +13,7 @@ assert.match(html, /<title>FIRE India/i, "app title must be present");
 for (const id of ["view", "bottomnav", "pop", "tour", "help"]) {
   assert.ok(html.includes('id="' + id + '"') || html.includes("id=" + id), "missing core UI mount: " + id);
 }
-for (const token of ["fire-india", "function req(", "function sim(", "function load(", "function healthMetrics(", "function goalMarkup(")]) {
+for (const token of ["fire-india", "function req(", "function sim(", "function load(", "function healthMetrics(", "function goalMarkup("]) {
   assert.ok(html.includes(token), "missing planner capability or persistence contract: " + token);
 }
 const tags = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
