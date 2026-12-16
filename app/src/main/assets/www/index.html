@@ -598,7 +598,7 @@ const MAINNAV=[['ov','⌂','Home'],['mb','▤','Budget'],['iv','◒','Invest'],[
 const MORENAV=[['pr','Profile','Your household and income'],['ex','Expenses','Categories and spending items'],['ci','Cities','Compare living costs'],['sc','Scenarios','Explore what-if plans'],['mc','Simulation','Test retirement survival'],['kb','Learn','FIRE and investing concepts'],['se','Settings','Assumptions, tax and data tools']];
 function navMarkup(){return MAINNAV.map(([id,ic,label])=>`<button data-g=${id}><i>${ic}</i>${label}</button>`).join('')+`<button data-a=more><i>＋</i>More</button>`}
 function bottomMarkup(){return MAINNAV.map(([id,ic,label])=>`<button data-g=${id}><span class=bn-icon>${ic}</span><span>${label}</span></button>`).join('')+`<button data-a=more><span class=bn-icon>•••</span><span>More</span></button>`}
-ACT.more=function(){pop(`<h3>Explore FIRE India</h3><p>All your planning tools, organised in one place.</p><div class=more-grid>${MORENAV.map(([id,label,desc])=>`<button class=more-link data-g=${id}><span><b>${label}</b><small>${desc}</small></span><span aria-hidden=true>›</span></button>`).join('')}</div>`)};
+ACT.more=function(){pop(`<h3>Explore FIRE India</h3><p>All your planning tools, organised in one place.</p><div class=more-grid>${MORENAV.map(([id,label,desc])=>`<button class=more-link data-a=jump data-to=${id}><span><b>${label}</b><small>${desc}</small></span><span aria-hidden=true>›</span></button>`).join('')}</div>`)};
 document.querySelectorAll('nav').forEach(n=>n.innerHTML=navMarkup());
 $('#bottomnav').innerHTML=bottomMarkup();
 const _go=go;
