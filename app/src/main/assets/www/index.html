@@ -209,9 +209,87 @@ nav button{flex:0 0 auto;scroll-snap-align:center}
 .next-copy button{font-size:12px;padding:7px 10px}
 @media(max-width:700px){#view .card,#view .grid:not(:has(>.card)){flex:0 0 calc(100vw - 24px);scroll-snap-align:start;max-height:calc(100dvh - 300px);overflow-y:auto;overscroll-behavior-y:contain}#catjump{margin-bottom:2px}}
 @media(prefers-reduced-motion:reduce){#view{scroll-behavior:auto}}
+
+/* ---------- Premium mobile-first redesign v4 ---------- */
+:root{--bg:#FAF7F2;--cd:#FFFDFA;--in:#F3ECE3;--ink:#30231D;--mu:#806F62;--bd:#E7DCCF;--g:#5C4033;--g2:#C49A6C;--gl:#F2E6D8;--hero:#3E2C25;--sh:0 8px 28px rgba(65,43,30,.07)}
+body{background:var(--bg);background-image:none;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+body::after{display:none}
+header{grid-template-columns:auto minmax(0,1fr) auto;padding:10px max(16px,calc((100vw - 1120px)/2));gap:18px;background:rgba(255,253,250,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--bd)}
+.brand{font-size:20px;letter-spacing:-.045em}
+nav{justify-self:end;background:transparent;border:0;padding:0;gap:4px;overflow:visible}
+nav button{border-radius:12px;padding:9px 12px;font-size:12.5px;color:var(--mu)}
+nav button i{display:none}
+nav button.on{background:var(--gl);color:var(--g)}
+#chip{font-size:11px;background:var(--in);border-color:transparent}
+.pg{max-width:1120px;padding:20px 18px 30px}
+#kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;overflow:hidden;margin-bottom:18px;background:var(--cd);border:1px solid var(--bd);border-radius:18px;box-shadow:var(--sh)}
+#kpi div{min-width:0;border:0;border-right:1px solid var(--bd);padding:12px 16px}
+#kpi div:last-child{border:0}
+#kpi b{font-size:clamp(14px,2vw,19px)}
+#nb{border-radius:14px;background:#F2E6D8;border-color:#E7D6C4;color:#5C4033}
+#view{display:block;overflow:visible;scroll-snap-type:none;touch-action:pan-y;overscroll-behavior: auto;padding:0}
+#view .hero,#view .card,#view .grid:not(:has(>.card)){display:block;position:relative;float:none;width:100%;max-width:100%;min-width:0;flex:none;scroll-snap-align:none;scroll-snap-stop:normal;max-height:none;overflow:visible;margin:0 0 16px}
+#view .hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(230px,.8fr);align-items:center;gap:24px;border-radius:26px;padding:clamp(24px,4vw,42px);margin-bottom:18px}
+#view .card{padding:20px;border-radius:18px;box-shadow:var(--sh);background-color:var(--cd)}
+#view .grid:not(:has(>.card)){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-content:stretch;background:transparent;border:0;padding:0;margin-bottom:16px}
+#view .grid .cd{min-width:0;padding:15px;border:1px solid var(--bd);background:var(--cd);border-radius:16px}
+.cd b{font-size:clamp(19px,2.5vw,25px);overflow-wrap:anywhere}
+#cnav,#dots{display:none!important}
+#catjump{position:sticky;top:62px;z-index:7;background:rgba(250,247,242,.94);backdrop-filter:blur(12px);border:1px solid var(--bd);border-radius:14px;padding:8px;margin:0 0 14px;box-shadow:0 6px 18px rgba(65,43,30,.06)}
+#catjump button{background:var(--cd);border:1px solid var(--bd);color:var(--mu);padding:8px 12px}
+#catjump button.on{background:var(--g);border-color:var(--g);color:#fff}
+.card h3{display:flex;align-items:center;gap:8px}
+h3{font-size:18px}
+.grid{gap:12px}
+.budget-live{background:var(--gl);color:var(--ok);border-color:transparent}
+button{border-radius:12px}
+button.gh{background:#fffaf4}
+input,select,textarea{background:#F7F2EB;border-radius:11px}
+.ir{background:#FFFCF8;border-color:var(--bd)}
+.tp{padding:13px 4px}
+#bottomnav{display:none}
+#help{bottom:calc(18px + env(safe-area-inset-bottom,0px));background:var(--g);color:#fff;border:0}
+@media(max-width:760px){
+ body{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
+ header{grid-template-columns:1fr auto;padding:8px 15px;gap:8px}
+ header nav{display:none}
+ .brand{font-size:19px}
+ #chip{font-size:10px;padding:5px 8px}
+ .pg{padding:12px 12px 24px}
+ #kpi{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:12px;border-radius:15px}
+ #kpi div{padding:10px 12px;border-right:1px solid var(--bd);border-bottom:1px solid var(--bd)}
+ #kpi div:nth-child(2){border-right:0}
+ #kpi div:nth-child(n+3){border-bottom:0}
+ #view .hero{grid-template-columns:1fr;gap:16px;border-radius:20px;padding:22px 18px}
+ .ring{width:180px;margin:6px auto 0}
+ #view .card{padding:16px;border-radius:16px;margin-bottom:12px}
+ #view .grid:not(:has(>.card)){grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #view .grid .cd{padding:12px;border-radius:14px}
+ #view .grid .cd b{font-size:20px}
+ #catjump{top:56px;gap:6px;padding:7px;border-radius:12px;margin-bottom:10px}
+ #catjump button{font-size:11px;padding:7px 10px}
+ #nb{padding:8px 10px;font-size:11px}
+ #nb button{padding:7px 9px;font-size:11px}
+ #bottomnav{position:fixed;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));left:0;right:0;bottom:0;z-index:35;padding:7px 8px calc(7px + env(safe-area-inset-bottom,0px));background:rgba(255,253,250,.96);backdrop-filter:blur(18px);border-top:1px solid var(--bd);box-shadow:0 -8px 24px rgba(65,43,30,.08)}
+ #bottomnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;padding:5px 2px;border:0;background:transparent;color:var(--mu);box-shadow:none;border-radius:11px;font-size:10px;font-weight:700}
+ #bottomnav button .bn-icon{font-size:18px;line-height:1.1}
+ #bottomnav button.on{color:var(--g);background:var(--gl)}
+ #help{bottom:calc(92px + env(safe-area-inset-bottom,0px));right:12px}
+ .fg{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ir{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .ir>input:first-child{grid-column:1/-1}
+}
+@media(max-width:380px){#view .grid:not(:has(>.card)){grid-template-columns:1fr 1fr}.cd b{font-size:18px}.hero h1{font-size:30px}}
+@media(min-width:761px){#bottomnav{display:none!important}}
+@media(prefers-reduced-motion:reduce){#view{scroll-behavior:auto}}
+
+.more-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.more-link{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;background:var(--in);color:var(--ink);border:1px solid var(--bd);box-shadow:none;padding:12px;border-radius:13px}
+.more-link span:first-child{display:grid;gap:3px}.more-link small{font-size:10px;font-weight:500;color:var(--mu)}.more-link>span:last-child{font-size:22px;color:var(--g2)}
+@media(max-width:480px){.more-grid{grid-template-columns:1fr}}
 </style></head><body>
 <header><div class=brand><svg class=mk viewBox='0 0 32 32' aria-hidden='true'><rect width='32' height='32' rx='10'/><path d='M16 4c.6 4.2 6.2 6.4 6.2 12.6A6.2 6.2 0 0 1 9.8 17c0-2.6 1.4-4 2.6-5.8.4 1.6 1.4 2.4 2.2 2.4C15.6 10 14.6 6.8 16 4z'/></svg>FIRE <span>India</span></div><nav></nav><div id=chip></div></header>
-<div class=pg><div id=kpi></div><div id=nb></div><div id=catjump hidden></div><div id=cnav><button class=gh data-a=prev aria-label="Previous">‹</button><div id=dots></div><button class=gh data-a=next aria-label="Next">›</button></div><main id=view></main></div><div id=pop hidden></div><div id=tour role=dialog aria-label='Website tour' hidden><div id=spot></div><div id=tip></div></div><button id=help data-a=help aria-label='Help and tour'>?</button>
+<div class=pg><div id=kpi></div><div id=nb></div><div id=catjump hidden></div><div id=cnav><button class=gh data-a=prev aria-label="Previous">‹</button><div id=dots></div><button class=gh data-a=next aria-label="Next">›</button></div><main id=view></main></div><div id=bottomnav aria-label='Main navigation'></div><div id=pop hidden></div><div id=tour role=dialog aria-label='Website tour' hidden><div id=spot></div><div id=tip></div></div><button id=help data-a=help aria-label='Help and tour'>?</button>
 <footer><div class=fw>FIRE <span>India</span></div><p>FIRE India is a planning aid. Every figure follows from the assumptions you set, so treat results as estimates, not guarantees, and not investment, tax or legal advice. City costs are indicative starting estimates, not official statistics. Tax logic uses new-regime slabs and the equity LTCG rate you can edit in Settings; check current law.</p></footer>
 <script>
 const $=s=>document.querySelector(s),N=v=>{v=parseFloat(v);return isFinite(v)?v:0},
@@ -515,5 +593,18 @@ function go(id){const sw=id!==CUR;CUR=id;document.querySelectorAll('nav button')
 document.addEventListener('input',ev=>{const e=ev.target,k=e.dataset.k;if(!k)return;const v=e.type==='checkbox'?(e.checked?1:0):e.type==='number'?(e.value===''&&e.dataset.nl?null:N(e.value)):e.tagName==='SELECT'&&/^-?[\d.]+$/.test(e.value)?+e.value:e.value,a=k.split('.');let o=S;for(let i=0;i<a.length-1;i++)o=o[a[i]];o[a[a.length-1]]=v;upd()});
 document.addEventListener('change',ev=>{const e=ev.target;if(e.dataset.pre!=null&&e.value){S.cats[+e.dataset.pre].items.push(it(e.value,1000));go(CUR)}});
 document.addEventListener('click',ev=>{const g=ev.target.closest('[data-g]');if(g)return go(g.dataset.g);const a=ev.target.closest('[data-a]');if(a&&ACT[a.dataset.a])ACT[a.dataset.a](a)});
-load();$('nav').innerHTML=Object.entries(TB).map(([k,v],i)=>`<button data-g=${k}><i>${i+1}</i>${v.t}</button>`).join('');go('ov');if(!OB.seen){OB.seen=1;obSave();setTimeout(ACT.welcome,500)}
+/* v4 navigation: stable destinations; secondary tools live in More */
+const MAINNAV=[['ov','⌂','Home'],['mb','▤','Budget'],['iv','◒','Invest'],['fr','♨','My FIRE']];
+const MORENAV=[['pr','Profile','Your household and income'],['ex','Expenses','Categories and spending items'],['ci','Cities','Compare living costs'],['sc','Scenarios','Explore what-if plans'],['mc','Simulation','Test retirement survival'],['kb','Learn','FIRE and investing concepts'],['se','Settings','Assumptions, tax and data tools']];
+function navMarkup(){return MAINNAV.map(([id,ic,label])=>`<button data-g=${id}><i>${ic}</i>${label}</button>`).join('')+`<button data-a=more><i>＋</i>More</button>`}
+function bottomMarkup(){return MAINNAV.map(([id,ic,label])=>`<button data-g=${id}><span class=bn-icon>${ic}</span><span>${label}</span></button>`).join('')+`<button data-a=more><span class=bn-icon>•••</span><span>More</span></button>`}
+ACT.more=function(){pop(`<h3>Explore FIRE India</h3><p>All your planning tools, organised in one place.</p><div class=more-grid>${MORENAV.map(([id,label,desc])=>`<button class=more-link data-a=jump data-to=${id}><span><b>${label}</b><small>${desc}</small></span><span aria-hidden=true>›</span></button>`).join('')}</div>`)};
+document.querySelectorAll('nav').forEach(n=>n.innerHTML=navMarkup());
+$('#bottomnav').innerHTML=bottomMarkup();
+const _go=go;
+go=function(id){_go(id);document.querySelectorAll('#bottomnav [data-g],header nav [data-g]').forEach(b=>b.classList.toggle('on',b.dataset.g===id));};
+const _mark=mark;
+mark=function(){document.querySelectorAll('#dots i').forEach(x=>x.classList.remove('on'));const cards=[...document.querySelectorAll('#view [data-cat-card]')];if(cards.length){let ci=0,best=Infinity;const top=window.innerHeight*.35;cards.forEach((el,i)=>{const r=el.getBoundingClientRect(),d=Math.abs(r.top-top);if(r.bottom>80&&d<best){best=d;ci=i}});document.querySelectorAll('#catjump [data-cat]').forEach((x,i)=>x.classList.toggle('on',i===ci))}};
+document.addEventListener('scroll',()=>{if(CUR==='ex')mark()},{passive:true});
+load();document.querySelectorAll('nav').forEach(n=>n.innerHTML=navMarkup());$('#bottomnav').innerHTML=bottomMarkup();go('ov');if(!OB.seen){OB.seen=1;obSave();setTimeout(ACT.welcome,500)}
 </script></body></html>
